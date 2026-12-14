@@ -5,32 +5,152 @@
 <script>(function(p){if(p.length>1&&!p.endsWith("/")&&!/\.[a-z0-9]+$/i.test(p))location.replace(p+"/"+location.search+location.hash)})(location.pathname)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>팬더멘탈 · Fandamental</title>
-<meta name="description" content="팬더멘탈은 사람들의 안목이 좋은 공간을 키우는 서비스를 만듭니다. 동네 공간 리그 앱 힙스팟, 리엔트리랩." />
+<meta name="description" content="팬더멘탈은 팬들의 이동 데이터를 모으고 해석해, 팬 스스로도 분명히 말하지 못하는 팬심을 파악하는 AI 개발사입니다. 쉽게 이해되고 자연스럽게 작동하는 AI·데이터 서비스를 만듭니다. 동네 가게 리그 앱 힙스팟, 리엔트리랩." />
 <meta property="og:title" content="팬더멘탈 · Fandamental" />
-<meta property="og:description" content="좋은 안목이 좋은 공간을 키웁니다." />
+<meta property="og:description" content="팬 스스로도 몰랐던 팬심을 읽는 AI 개발사." />
 <meta property="og:image" content="/og.png" />
 <meta property="og:type" content="website" />
-<link rel="icon" href="/og.png" />
+<link rel="icon" href="/img/mark.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,700&amp;display=swap" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="/style.css" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0A0A0C;--gray:#6B6B73;--line:#E6E6EA;--soft:#F3F3F5;--hot:#FF4D2E}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:var(--ink);background:#fff;word-break:keep-all;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+header img{height:26px;display:block}
+nav{display:flex;gap:28px;font-size:15px;font-weight:600;color:var(--gray)}
+nav a:hover{color:var(--ink)}
+nav .cta{color:#fff;background:var(--ink);padding:9px 18px;border-radius:999px}
+.hero{padding:120px 0 110px;overflow:hidden}
+.hero .wrap{display:flex;align-items:center;gap:56px;flex-wrap:wrap}
+.hero .txt{flex:1 1 520px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.18em;color:var(--gray);text-transform:uppercase}
+h1{margin:22px 0 26px;font-size:clamp(40px,6vw,76px);line-height:1.08;letter-spacing:-.04em;font-weight:900}
+h1 .thin{font-weight:300}
+.hero p{font-size:19px;color:#3A3A40;max-width:540px}.hero p b{color:var(--ink)}
+.hero .art{flex:1 1 360px;display:flex;justify-content:center;position:relative}
+.hero .art img{width:min(380px,80%);position:relative;z-index:1;animation:float 6s ease-in-out infinite}
+.hero .art:before{content:"";position:absolute;width:440px;height:440px;max-width:110%;aspect-ratio:1;border-radius:50%;background:var(--soft);top:50%;left:50%;transform:translate(-50%,-50%)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.name{background:var(--ink);color:#fff;padding:120px 0}
+.name .def{display:flex;flex-direction:column;align-items:center;text-align:center;gap:34px}.name .def img{height:clamp(40px,6vw,76px)}.name .def p{font-size:clamp(17px,1.8vw,21px);color:#A6A6AE;max-width:640px}.name .def b{color:#fff;font-weight:900}.name .def span{color:#6B6B73}
+.name .meaning{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:80px}.name .meaning .n{font-size:14px;font-weight:800;color:var(--hot);margin-bottom:18px}
+.name .meaning>div{border:1px solid #26262B;border-radius:22px;padding:34px}
+.name .meaning h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.name .meaning p{color:#A6A6AE;font-size:16px}
+.name .meaning em{font-style:normal;color:#fff;font-weight:700}
+.name blockquote{margin:72px auto 0;max-width:760px;text-align:center;font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.5}
+section{padding:120px 0}
+.label{font-size:13px;font-weight:800;letter-spacing:.18em;color:var(--gray);text-transform:uppercase}
+h2{margin:16px 0 14px;font-size:clamp(30px,4vw,46px);line-height:1.2;letter-spacing:-.035em;font-weight:900}
+.lead{font-size:18px;color:var(--gray);max-width:620px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:52px}
+.card{border-radius:28px;padding:40px;min-height:380px;display:flex;flex-direction:column;background:var(--soft);transition:transform .2s}
+.card.dark{background:var(--ink);color:#fff}
+.card .tag{align-self:flex-start;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(127,127,135,.16)}
+.card h3{margin:0 0 12px;padding-top:56px;font-size:30px;font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:12px}
+.card p{font-size:16px;color:var(--gray)}
+.rel{font-family:"DM Sans",sans-serif;font-weight:300;letter-spacing:-.01em}.rel b{font-weight:700}
+.card.dark p{color:#A6A6AE}
+.lks{display:flex;gap:8px;flex-wrap:nowrap;margin-top:auto;padding-top:30px}
+.lk{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:800;font-size:14px;padding:8px 8px;border-radius:999px;background:var(--ink);color:#fff;position:relative;white-space:nowrap}
+.card.dark .lk{background:#fff;color:var(--ink)}
+.lk.soon{cursor:default}
+.lk em{position:absolute;top:-9px;right:6px;font-style:normal;font-size:10px;font-weight:800;background:var(--hot);color:#fff;padding:2px 7px;border-radius:999px}
+a.lk:hover{opacity:.85}
+.hs{width:30px;height:30px;position:relative;flex:0 0 auto}
+.hs i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,77,46,.55);animation:ring 2.6s ease-out infinite}
+.hs i+i{animation-delay:1.3s}
+.hs b{position:absolute;inset:9px;border-radius:50%;background:var(--hot);box-shadow:0 0 14px rgba(255,77,46,.7)}
+@keyframes ring{from{transform:scale(.35);opacity:1}to{transform:scale(1.25);opacity:0}}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:52px}
+.values>div{border-top:2px solid var(--ink);padding-top:26px}
+.values .n{font-size:14px;font-weight:800;color:var(--gray)}
+.values h3{font-size:22px;font-weight:800;margin:10px 0 10px;letter-spacing:-.02em}
+.values p{color:var(--gray);font-size:16px}
+.contact{background:var(--soft)}
+.contact .box{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.contact .mail{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:var(--ink);color:#fff;font-weight:800;font-size:18px;padding:16px 26px;border-radius:999px}
+.contact .tags{display:flex;gap:10px;flex-wrap:wrap}
+.contact .tags span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px}
+footer{background:var(--ink);color:#8C8C94;padding:64px 0;font-size:14px;line-height:1.8}
+footer .row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+footer img{height:26px}
+footer .links{display:flex;gap:22px;color:#C9C9D0;font-weight:600}
+@media (max-width:760px){
+ .lk{font-size:12.5px;padding:7px 4px;gap:5px}.lk svg{display:none}.lk em{font-size:9px;right:2px}
+ nav a:not(.cta){display:none}
+ header img{height:22px}
+ .hero{padding:72px 0 80px}
+ .hero .art{order:-1}.hero .art img{width:200px}.hero .art:before{width:260px;height:260px}
+ .name{padding:88px 0}
+ .name .meaning,.cards,.values{grid-template-columns:1fr}
+ .name .meaning{margin-top:56px}
+ section{padding:88px 0}
+ .card{min-height:0;padding:30px}
+ .card h3{font-size:25px;padding-top:40px}
+}
+.calm{padding:110px 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:52px}
+.steps>div{background:var(--soft);border-radius:24px;padding:34px}
+.steps .ic{font-size:26px;font-weight:300;color:var(--gray)}
+.steps h3{font-size:21px;font-weight:800;margin:18px 0 10px;letter-spacing:-.02em}
+.steps p{color:var(--gray);font-size:16px}
+@media (max-width:760px){.steps{grid-template-columns:1fr}.calm{padding:80px 0}}
+</style>
 </head>
 <body>
-<header class="top">
+<header>
   <div class="wrap">
-    <a class="brand" href="/"><span class="dot"><i></i></span>Fandamental</a>
+    <a href="/"><img src="/img/logo.png" alt="Fandamental" /></a>
     <nav>
+      <a href="#tech">기술</a>
+      <a href="#about">회사 소개</a>
       <a href="#services">서비스</a>
-      <a href="/hipspot/">힙스팟</a>
-      <a href="#contact">연락처</a>
+      <a href="#values">일하는 방식</a>
+      <a class="cta" href="#contact">문의하기</a>
     </nav>
   </div>
 </header>
 
 <div class="hero">
-  <div class="rings"><span></span><span></span><span></span><b></b></div>
   <div class="wrap">
-    <h1>좋은 안목이<br /><em>좋은 공간</em>을 키웁니다</h1>
-    <p>팬더멘탈은 사람들이 아끼는 곳을 먼저 알아보고, 함께 응원하고, 그 마음이 공간에 닿게 하는 서비스를 만듭니다.</p>
+    <div class="txt">
+      <div class="eyebrow">AI Company · Fandamental</div>
+      <h1>팬 스스로도<br /><span class="thin">몰랐던 팬심을</span><br />읽습니다</h1>
+      <p>팬더멘탈은 AI 개발사입니다. 팬들의 이동 데이터를 모으고 해석해, 팬 스스로도 분명히 말하지 못하는 마음 — <b>팬심</b>을 파악하는 데 집중합니다.</p>
+    </div>
+    <div class="art"><img src="/img/mark.png" alt="" /></div>
+  </div>
+</div>
+
+<section class="calm" id="tech">
+  <div class="wrap">
+    <div class="label">Our Technology</div>
+    <h2>설명이 필요 없는 AI</h2>
+    <p class="lead">팬더멘탈은 실제로 쓸 수 있는 기술을 만듭니다. 쉽게 이해되고, 때로는 이해할 필요조차 없이 자연스럽게 작동하는 AI·데이터 서비스를 제공합니다.</p>
+    <div class="steps">
+      <div><div class="ic">①</div><h3>실제로 쓸 수 있는 기술</h3><p>연구실 안의 기술이 아니라, 오늘 가게와 팬이 바로 쓰는 서비스로 만듭니다.</p></div>
+      <div><div class="ic">②</div><h3>쉽게 이해되는 결과</h3><p>복잡한 분석 대신 한눈에 보이는 순위와 숫자로 보여 줍니다.</p></div>
+      <div><div class="ic">③</div><h3>보이지 않게, 자연스럽게</h3><p>사용자는 평소처럼 응원하고 방문하면 됩니다. AI는 그 뒤에서 조용히 일합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="name" id="about">
+  <div class="wrap">
+    <div class="def"><img src="/img/logo-wh.png" alt="Fandamental" /><p><b>팬</b> <span>[fan]</span> — 한 브랜드를 아끼고, 다시 찾고, 남에게 권하는 사람. 브랜드에 대한 충성도를 가진 사람들.</p></div>
+    <div class="meaning">
+      <div><div class="n">01</div><h3>팬의 움직임을 따라갑니다</h3><p>팬이 어디를 찾고, 무엇을 다시 고르는지. 광고가 아니라 <em>팬의 발걸음</em>이 좋은 브랜드를 가리킵니다.</p></div>
+      <div><div class="n">02</div><h3>팬의 풋프린트를 수집합니다</h3><p>어디에 가고, 얼마나 머물고, 무엇을 다시 찾는지. 팬의 이동 데이터를 AI로 해석해 <em>말하지 않은 팬심</em>을 읽어 냅니다.</p></div>
+      <div><div class="n">03</div><h3>팬과 팬을 연결합니다</h3><p>같은 곳을 아끼는 팬끼리, 그리고 팬과 브랜드를 이어 <em>팬이 팬을 부르는</em> 흐름을 만듭니다.</p></div>
+    </div>
+    <blockquote>팬을 따라가고, 팬의 풋프린트를 수집하고, 팬과 팬을 잇는 회사.<br />그래서 이름이 팬더멘탈입니다.</blockquote>
   </div>
 </div>
 
@@ -38,42 +158,57 @@
   <div class="wrap">
     <div class="label">Services</div>
     <h2>우리가 만드는 서비스</h2>
-    <p class="lead">한국과 미국에서, 사람과 공간을 잇는 일을 합니다.</p>
+    <p class="lead">팬더멘탈의 주요 서비스는 힙스팟과 리엔트리랩입니다. 한국, 미국, 일본, 중국, 동남아에서 팬의 마음이 브랜드에 제대로 닿는 길을 만듭니다.</p>
     <div class="cards">
-      <a class="card dark" href="/hipspot/">
-        <span class="tag">앱 · 출시 준비 중</span>
-        <h3><span class="dot"><i></i></span>힙스팟 HIPSPOT</h3>
-        <p>내 동네 가게를 응원하는 리그 앱. 좋아하는 곳에 Thumb을 보내고, 응원한 가게가 우승하면 함께 축하받습니다. 매장에 직접 와 본 팬의 응원이 더 크게 반영됩니다.</p>
-        <span class="more">힙스팟 보기 →</span>
-      </a>
+      <div class="card dark">
+        <span class="tag">주요 서비스 · 앱 · 한국 · 미국 · 일본</span>
+        <h3><span class="hs"><i></i><i></i><b></b></span>힙스팟 HIPSPOT</h3>
+        <p>광고가 전혀 접근할 수 없는 동네 가게 소개 앱. 순위는 팬들의 응원과 실제 방문으로만 정해집니다. 가게에는 팬이 실제로 매장에 온 만큼만 비용이 드는, 팬의 이동에 따라 과금되는 마케팅 플랫폼입니다.</p>
+        <div class="lks"><a class="lk" href="/hipspot/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>홈페이지</a><span class="lk soon" aria-disabled="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>App Store</span><span class="lk soon" aria-disabled="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg>Google Play</span></div>
+      </div>
       <div class="card">
-        <span class="tag">서비스</span>
-        <h3>리엔트리랩 RE:ENTRY Lab</h3>
-        <p data-todo="reentry">리엔트리랩 소개 문구가 들어갈 자리입니다.</p>
-        <span class="more">곧 소개해 드릴게요</span>
+        <span class="tag">주요 서비스 · 한국 · 미국 · 중국 · 동남아</span>
+        <h3>리엔트리랩 <span class="rel">RE:<b>ENTRY</b> LAB</span></h3>
+        <p>해외 주재원 가족을 위한 교육 서비스. 해외로 나가고, 지내고, 한국으로 돌아오는 동안 생기는 학교·입시 고민을 돕습니다. 한국과 미국 학교를 같은 기준으로 비교하고, 재외국민 특례 자격 확인과 대학 판정은 AI 진로 상담으로, 깊은 고민은 전문가 1:1 상담으로 풀어 드려요.</p>
+        <div class="lks" data-todo="reentry-links"><a class="lk" href="https://reentrylab.co"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>홈페이지</a><span class="lk soon" aria-disabled="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>App Store</span><span class="lk soon" aria-disabled="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg>Google Play</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="contact" style="background: var(--soft)">
+<section id="values" style="padding-top:0">
   <div class="wrap">
-    <div class="label">Contact</div>
-    <h2>함께하고 싶다면</h2>
-    <p class="lead">가게 제휴, 협업, 투자 문의 모두 환영합니다.</p>
-    <p style="margin-top: 28px; font-size: 20px; font-weight: 700">
-      <a href="mailto:acqua77@fandamental.app">acqua77@fandamental.app</a>
-    </p>
+    <div class="label">How we work</div>
+    <h2>우리가 일하는 방식</h2>
+    <div class="values">
+      <div><div class="n">01</div><h3>데이터로 해석합니다</h3><p>설문 속 대답보다 실제 발걸음을 봅니다. 팬의 움직임을 AI로 해석해 진짜 선호를 찾습니다.</p></div>
+      <div><div class="n">02</div><h3>공정하게 만듭니다</h3><p>평가와 순위에는 광고나 돈이 끼어들 수 없게 설계합니다.</p></div>
+      <div><div class="n">03</div><h3>현장에서 확인합니다</h3><p>한국과 미국의 동네를 직접 다니며, 실제로 쓰이는 서비스를 만듭니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap box">
+    <div>
+      <div class="label">Contact</div>
+      <h2>함께하고 싶다면</h2>
+      <p class="lead">가게 제휴, 협업, 투자 문의 모두 환영합니다.</p>
+      <a class="mail" href="mailto:acqua77@fandamental.app">acqua77@fandamental.app →</a>
+    </div>
+    <div class="tags"><span>가게 제휴</span><span>협업</span><span>투자</span><span>채용</span></div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="/"><span class="dot"><i></i></span>Fandamental</a>
-    <div class="links">
-      <a href="/hipspot/">힙스팟</a>
-      <a href="https://hipspot--legal.expo.app/terms">이용약관</a>
-      <a href="https://hipspot--legal.expo.app/privacy">개인정보처리방침</a>
+    <div class="row">
+      <img src="/img/logo-wh.png" alt="Fandamental" />
+      <div class="links">
+        <a href="/hipspot/">힙스팟</a>
+        <a href="https://hipspot--legal.expo.app/terms">이용약관</a>
+        <a href="https://hipspot--legal.expo.app/privacy">개인정보처리방침</a>
+      </div>
     </div>
     <p>
       주식회사 팬더멘탈 (Fandamental Co., Ltd.) · 대표이사 구제욱 · 사업자등록번호 187-81-03962<br />
