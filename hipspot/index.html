@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script>(function(){try{var k="hs-lang",p=localStorage.getItem(k),en=location.pathname.indexOf("/en/")===0,tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||"");var want=p||(tz.indexOf("America/")===0?"en":"ko");if(want==="en"&&!en)location.replace("/en"+location.pathname+location.search+location.hash);else if(want==="ko"&&en)location.replace(location.pathname.slice(3)+location.search+location.hash)}catch(e){}})();</script>
+<script>(function(){try{var k="hs-lang",p=localStorage.getItem(k),en=location.pathname.indexOf("/en/")===0,tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||"");if(!en&&(p==="en"||(!p&&tz.indexOf("America/")===0)))location.replace("/en"+location.pathname+location.search+location.hash);else if(en&&p==="ko")location.replace(location.pathname.slice(3)+location.search+location.hash)}catch(e){}})();</script>
 <script>(function(p){if(p.length>1&&!p.endsWith("/")&&!/\.[a-z0-9]+$/i.test(p))location.replace(p+"/"+location.search+location.hash)})(location.pathname)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>힙스팟 HIPSPOT · 나만 아는 힙스팟을 응원하는 리그</title>
