@@ -2,9 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script>if(/[?&]from=poster(&|$)/.test(location.search))location.replace("/en/hipspot/treasure/")</script>
-<script>(function(){try{var k="hs-lang",p=localStorage.getItem(k),en=location.pathname.indexOf("/en/")===0,tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||"");if(!en&&(p==="en"||(!p&&tz.indexOf("America/")===0)))location.replace("/en"+location.pathname+location.search+location.hash);else if(en&&p==="ko")location.replace(location.pathname.slice(3)+location.search+location.hash)}catch(e){}})();</script>
-<script>(function(p){if(p.length>1&&!p.endsWith("/")&&!/\.[a-z0-9]+$/i.test(p))location.replace(p+"/"+location.search+location.hash)})(location.pathname)</script>
+<script>function hsMove(u){try{if(sessionStorage.getItem("hs-ref")===null)sessionStorage.setItem("hs-ref",document.referrer)}catch(e){}window.hsMoved=1;location.replace(u)}</script>
+<script>if(/[?&]from=poster(&|$)/.test(location.search))hsMove("/en/hipspot/treasure/?utm_source=poster&utm_medium=qr")</script>
+<script>(function(){try{var k="hs-lang",p=localStorage.getItem(k),en=location.pathname.indexOf("/en/")===0,tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||"");if(!en&&(p==="en"||(!p&&tz.indexOf("America/")===0)))hsMove("/en"+location.pathname+location.search+location.hash);else if(en&&p==="ko")hsMove(location.pathname.slice(3)+location.search+location.hash)}catch(e){}})();</script>
+<script>(function(p){if(p.length>1&&!p.endsWith("/")&&!/\.[a-z0-9]+$/i.test(p))hsMove(p+"/"+location.search+location.hash)})(location.pathname)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>힙스팟 HIPSPOT · 나만 아는 힙스팟을 응원하는 리그</title>
 <meta name="description" content="동네 팬들의 응원으로만 순위가 정해지는 동네 가게 리그. 광고가 끼어들 수 없는 가게 소개.">
@@ -49,6 +50,7 @@ html{scroll-behavior:smooth}
  .hero-grid{transform:rotate(-16deg) scale(.68)!important;margin-left:-330px!important;margin-top:-440px!important}
 }
 </style>
+<script src="/visit.js"></script>
 </head>
 <body>
 <div style="font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#0A0A0C;background:#FFFFFF;word-break:keep-all;line-height:1.6">

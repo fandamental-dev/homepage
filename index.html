@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<script>(function(p){if(p.length>1&&!p.endsWith("/")&&!/\.[a-z0-9]+$/i.test(p))location.replace(p+"/"+location.search+location.hash)})(location.pathname)</script>
+<script>function hsMove(u){try{if(sessionStorage.getItem("hs-ref")===null)sessionStorage.setItem("hs-ref",document.referrer)}catch(e){}window.hsMoved=1;location.replace(u)}</script>
+<script>(function(p){if(p.length>1&&!p.endsWith("/")&&!/\.[a-z0-9]+$/i.test(p))hsMove(p+"/"+location.search+location.hash)})(location.pathname)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>팬더멘탈 · Fandamental</title>
 <meta name="description" content="팬더멘탈은 팬들의 이동 데이터를 모으고 해석해, 팬 스스로도 분명히 말하지 못하는 팬심을 파악하는 AI 개발사입니다. 쉽게 이해되고 자연스럽게 작동하는 AI·데이터 서비스를 만듭니다. 동네 가게 리그 앱 힙스팟, 리엔트리랩." />
@@ -103,6 +104,7 @@ footer .links{display:flex;gap:22px;color:#C9C9D0;font-weight:600}
 .steps p{color:var(--gray);font-size:16px}
 @media (max-width:760px){.steps{grid-template-columns:1fr}.calm{padding:80px 0}}
 </style>
+<script src="/visit.js"></script>
 </head>
 <body>
 <header>

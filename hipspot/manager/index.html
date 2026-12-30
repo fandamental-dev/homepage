@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script>(function(p){if(p.length>1&&!p.endsWith("/")&&!/\.[a-z0-9]+$/i.test(p))location.replace(p+"/"+location.search+location.hash)})(location.pathname)</script>
+<script>function hsMove(u){try{if(sessionStorage.getItem("hs-ref")===null)sessionStorage.setItem("hs-ref",document.referrer)}catch(e){}window.hsMoved=1;location.replace(u)}</script>
+<script>(function(p){if(p.length>1&&!p.endsWith("/")&&!/\.[a-z0-9]+$/i.test(p))hsMove(p+"/"+location.search+location.hash)})(location.pathname)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>힙스팟 매니저 안내 · 우리 가게 팬을 직접 만나는 방법</title>
 <meta name="description" content="힙스팟 매니저: 우리 가게를 응원하는 팬을 알아보고 팬미팅·골든벨 초대장으로 다시 매장에 모셔요. 순위는 팬만 정해요.">
@@ -33,6 +34,7 @@ html{scroll-behavior:smooth}
  .phone-over{margin:24px auto 0!important}
 }
 </style>
+<script src="/visit.js"></script>
 </head>
 <body>
 <div style="font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#0A0A0C;background:#FFFFFF;word-break:keep-all;line-height:1.6">
